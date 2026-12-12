@@ -6,7 +6,7 @@
 
 - **Họ tên:** Nguyễn Trung Duy
 - **MSSV (trùng `student.yaml`):** `2A202603387`
-- **Email:** *(điền email cá nhân của bạn)*
+- **Email:** duy321111@gmail.com
 - **Link repository:** https://github.com/duy321111/K5-Track2-DAY26-NguyenTrungDuy-2A202603387-LLMOps-AgentOps-Release-Observability
 - **Dataset version (in ra khi chạy `eval`):** `ds-ba0d21ce9f` (main, 20 tickets) · `ds-b9b1cd677a` (peak, 20 tickets)
 - **Hệ điều hành / Python:** Windows / Python 3.12.10
@@ -17,12 +17,12 @@
 
 ### 4 trace trên Langfuse (`src/part1_adk_tracing.py`, model `gemini-2.5-flash-lite`, `user_id=2A202603387`):
 
-| Example | Yêu cầu | Trace ID | Bằng chứng (ảnh trong `submission/evidence/` hoặc link Share) |
+| Example | Yêu cầu | Trace ID | Bằng chứng |
 |---|---|---|---|
-| **Example 1** (`hello_agent` + tool `say_hello`) | Thấy span gọi tool `say_hello` trả về `{"greeting": "Hello Langfuse 👋"}` | `1ebb5d14e23eb2235dfb5909d3b4ced2` | *(chụp ảnh lưu `submission/evidence/cp1-ex1.png` hoặc dán link Share)* |
-| **Example 2** (`hello-agent-request`) | Tên `hello-agent-request`, tags `google-adk`, `cookbook`, metadata `example = named-trace` | `5ae83e9e508d3c7df8f967b9331f1cc9` | *(chụp ảnh lưu `submission/evidence/cp1-ex2.png` hoặc dán link Share)* |
-| **Example 3** (`research-pipeline`) | Pipeline `START -> researcher -> writer`, có span riêng cho từng agent và token usage | `8fb8b7842f29940146999875e21c6932` | *(chụp ảnh lưu `submission/evidence/cp1-ex3.png` hoặc dán link Share)* |
-| **Example 4** (`adk-request`) | Gắn score `user-feedback = 1` (`NUMERIC`, comment `"The answer was helpful."`) đúng trace | `dbad640d809a959e6bdae7c7eea9324a` | *(chụp ảnh lưu `submission/evidence/cp1-ex4.png` hoặc dán link Share)* |
+| **Example 1** (`hello_agent` + tool `say_hello`) | Thấy span gọi tool `say_hello` trả về `{"greeting": "Hello Langfuse 👋"}` | `1ebb5d14e23eb2235dfb5909d3b4ced2` | `submission/evidence/cp1-ex1.png` |
+| **Example 2** (`hello-agent-request`) | Tên `hello-agent-request`, tags `google-adk`, `cookbook`, metadata `example = named-trace` | `5ae83e9e508d3c7df8f967b9331f1cc9` | `submission/evidence/cp1-ex2.png` |
+| **Example 3** (`research-pipeline`) | Pipeline `START -> researcher -> writer`, có span riêng cho từng agent và token usage | `8fb8b7842f29940146999875e21c6932` | `submission/evidence/cp1-ex3.png` |
+| **Example 4** (`adk-request`) | Gắn score `user-feedback = 1` (`NUMERIC`, comment `"The answer was helpful."`) đúng trace | `dbad640d809a959e6bdae7c7eea9324a` | `submission/evidence/cp1-ex4.png` |
 
 ### Vì sao Example 2 phải dùng `run_async()`:
 - Trong Python, `propagate_attributes(...)` của Langfuse sử dụng OpenTelemetry `contextvars` gắn với coroutine/event loop hiện tại để truyền `trace_name`, `tags` và `metadata` xuống các span con.
@@ -35,7 +35,7 @@
 
 - **Digest của v1 (`release/bundles/v1.yaml`):** `sha256:417e8368e80dc27a` (version label trên Langfuse: `v1-417e8368`)
 - **Report baseline:** `submission/reports/eval-v1-417e8368.json`
-- **Ảnh Langfuse lọc theo version `v1-417e8368`:** *(lưu tại `submission/evidence/cp2-langfuse-v1.png`)*
+- **Ảnh Langfuse lọc theo version `v1-417e8368`:** `submission/evidence/cp2-langfuse-v1.png`
 
 ### Trường nào nằm trong digest, trường nào không, vì sao:
 - **Nằm trong digest (`PINNED_FIELDS`):** `model`, `params` (`temperature`, `max_tokens`), `prompt`, `tools`. Đây là toàn bộ các thành phần trực tiếp quyết định hành vi đầu ra, chi phí và độ trễ của trợ lý AI. Đổi bất kỳ giá trị nào trong các trường này phải sinh ra digest mới.
@@ -132,7 +132,7 @@
     - Evidence: `submission/reports/rel-d7dc3cd283-baseline.json`, `submission/reports/rel-d7dc3cd283-candidate.json`, `submission/reports/rel-d7dc3cd283-gate.json`.
   - **PROMOTED:** `release_id = rel-5518e177dd` (`2026-12-12T08:05:34+00:00`), `decision = PASS`, `production_version_after = 2`.
     - Evidence: `submission/reports/rel-5518e177dd-baseline.json`, `submission/reports/rel-5518e177dd-candidate.json`, `submission/reports/rel-5518e177dd-gate.json`.
-- **Link PR có check `eval-gate` xanh:** *(mở PR từ nhánh `feat/v2-bundle` vào `main`, dán link PR và lưu ảnh tại `submission/evidence/cp4-pr-green.png`)*
+- **Link PR có check `eval-gate` xanh:** https://github.com/duy321111/K5-Track2-DAY26-NguyenTrungDuy-2A202603387-LLMOps-AgentOps-Release-Observability/pull/1 (ảnh chụp lưu tại `submission/evidence/cp4-pr-green.png`)
 - **So sánh trace v1 và v2 trên cùng một ticket (từ lần release `rel-5518e177dd`):**
   - **Ticket `T016`** (sai địa chỉ đơn `LX304038`, gold `sai_dia_chi / P2 / escalate=false`):
     - Trace v1 (`b7b92a5dc6cb27eb9aa6b7785531672f`): trả về `priority=P3, escalate=true` (sai cả 2 trường).
@@ -140,7 +140,7 @@
   - **Ticket `T021`** (tủ lạnh mini bị móp hộp, sản phẩm vỡ, gold `hang_hong / P1 / escalate=true`):
     - Trace v1 (`029c709f1152ec08b6823c669b016757`): trả về `priority=P3` (sai).
     - Trace v2 (`ce753dd311c29b200f4369abf5fc748a`): trả về `priority=P1, escalate=true` (đúng toàn bộ 3/3 trường).
-  - *(Ảnh chụp so sánh 2 trace trên Langfuse: lưu tại `submission/evidence/cp4-compare-v1-v2.png`)*
+  - Ảnh chụp so sánh 2 trace v1 và v2 trên Langfuse (ticket `T016`): `submission/evidence/cp4-v1-T016.png` (`field_accuracy = 0.33`, `priority = P3, escalate = true`) → `submission/evidence/cp4-v2-T016.png` (`field_accuracy = 1.00`, `priority = P2, escalate = false`).
 
 ---
 
@@ -191,7 +191,7 @@
   2. Thêm kiểm tra riêng cho `temperature` (cảnh báo khi `temperature > 0.5` đối với tác vụ phân loại có cấu trúc JSON) và theo dõi `priority_acc` riêng cho nhóm ticket P1.
   3. Kết hợp canary rollout sticky theo session + auto-abort trước khi mở 100% traffic, đặc biệt với mọi bản `override-promoted`.
 
-- **Link PR có check `eval-gate` đỏ (không merge):** *(mở PR từ nhánh `hotfix/v3-colleague` vào `main`, dán link PR và lưu ảnh tại `submission/evidence/cp5-pr-red.png`)*
+- **Link PR có check `eval-gate` đỏ (không merge):** https://github.com/duy321111/K5-Track2-DAY26-NguyenTrungDuy-2A202603387-LLMOps-AgentOps-Release-Observability/pull/2 (ảnh chụp lưu tại `submission/evidence/cp5-pr-red.png`)
 
 ---
 
